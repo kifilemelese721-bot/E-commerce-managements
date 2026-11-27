@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Responsive viewport and character set for mobile, tablet, and desktop -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Server-rendered CSRF token passed to JavaScript API requests -->
+  <meta name="csrf-token" content="REPLACE_WITH_SERVER_CSRF_TOKEN">
+  <title>About Us — EthioCart</title>
+
+  <!-- Shared stylesheet and Font Awesome icons -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <span>Free delivery in Addis Ababa on orders above 5,000 ETB • Secure ETB checkout via Chapa</span>
+      <a href="order-tracking.php">Track Order</a>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle categories" aria-expanded="false" data-menu-toggle>
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="index.php" class="brand-logo" aria-label="EthioCart Home">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span>Ethio<strong>Cart</strong></span>
+      </a>
+
+      <form class="search-bar" action="search.php" method="get" role="search">
+        <label for="global-search" class="sr-only">Search products</label>
+        <input id="global-search" type="search" name="q" placeholder="Search laptops, phones, shoes, fashion..." autocomplete="off">
+        <button type="submit" class="btn btn-primary" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <nav class="header-actions" aria-label="Customer shortcuts">
+        <a href="wishlist.php" class="icon-link" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span>Wishlist</span>
+        </a>
+        <a href="profile.php" class="icon-link" title="Account">
+          <i class="fa-regular fa-user"></i>
+          <span>Account</span>
+        </a>
+        <a href="cart.php" class="icon-link cart-link" title="Shopping Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Cart</span>
+          <span class="badge" data-cart-count>0</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Category Navigation Bar -->
+    <nav class="category-nav" aria-label="Product categories" data-nav-drawer>
+      <div class="container category-list">
+        <a href="shop.php">All Products</a>
+        <a href="category.php?slug=electronics">Electronics</a>
+        <a href="category.php?slug=computers">Computers</a>
+        <a href="category.php?slug=smartphones">Smartphones</a>
+        <a href="category.php?slug=fashion">Fashion</a>
+        <a href="category.php?slug=shoes">Shoes</a>
+        <a href="category.php?slug=home-and-living">Home &amp; Living</a>
+        <a href="category.php?slug=accessories">Accessories</a>
+        <a href="category.php?slug=beauty-and-personal-care">Beauty</a>
+        <a href="category.php?slug=sports-and-fitness">Sports &amp; Fitness</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag">About EthioCart • Built for ETB Commerce</span>
+          <h1>Transparent Online Shopping Across Ethiopia</h1>
+          <p>We connect shoppers in Addis Ababa, regional hubs, and growing cities with verified products, clear ETB pricing, Chapa payment verification, and reliable order tracking.</p>
+          <div class="hero-cta">
+            <a href="shop.php" class="btn btn-primary">Browse Catalog</a>
+            <a href="contact.php" class="btn btn-navy">Contact Support</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/about-fulfillment.jpg" alt="EthioCart order fulfillment and customer support operations">
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission, Reliability & Security Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How We Operate</h2>
+          <a href="shipping-policy.php" class="view-all">Shipping details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="grid-products">
+          <article class="product-card">
+            <div>
+              <span class="product-cat">01 • Pricing &amp; Payments</span>
+              <h3 class="product-title">Clear ETB Checkout via Chapa</h3>
+              <p>Every item is priced in Ethiopian Birr (ETB) with server-verified discounts, shipping rates, and Chapa transaction verification before inventory is deducted.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div>
+              <span class="product-cat">02 • Stock Accuracy</span>
+              <h3 class="product-title">Real-Time Inventory Control</h3>
+              <p>Stock levels are tracked per SKU with low-stock alerts and atomic order checks so customers are protected from out-of-stock surprises.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div>
+              <span class="product-cat">03 • Delivery &amp; Tracking</span>
+              <h3 class="product-title">Order Status Transparency</h3>
+              <p>Follow every order from payment confirmation through processing, dispatch, and delivery using your unique order number.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div>
+              <span class="product-cat">04 • Customer Support</span>
+              <h3 class="product-title">Responsive Assistance</h3>
+              <p>Need help with an order, address update, or return request? Our team assists customers by phone, email, and support tickets.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Highlights & Key Figures -->
+    <section class="section">
+      <div class="container">
+        <div class="kpi-grid" aria-label="Store highlights">
+          <article class="kpi-card">
+            <span class="kpi-label">Currency</span>
+            <strong class="kpi-value">ETB</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Product Categories</span>
+            <strong class="kpi-value">9+</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Free Addis Delivery</span>
+            <strong class="kpi-value">5,000+ ETB</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Payment Gateway</span>
+            <strong class="kpi-value">Chapa API</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Callout Banner -->
+    <section class="promo-banner">
+      <div class="container promo-inner">
+        <div>
+          <h3>Have Questions About Orders, Bulk Requests, or Returns?</h3>
+          <p>Reach out to our customer care team or review our store policies before placing an order.</p>
+        </div>
+        <div class="hero-cta">
+          <a href="contact.php" class="btn btn-primary">Contact Us</a>
+          <a href="faq.php" class="btn btn-navy">Read FAQ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>EthioCart</h3>
+        <p>Online shopping across Ethiopia with ETB currency and Chapa payments.</p>
+        <p>Support: support@ethioshop.et • +251 11 550 0000</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.php">All Products</a></li>
+          <li><a href="cart.php">Shopping Cart</a></li>
+          <li><a href="wishlist.php">Wishlist</a></li>
+          <li><a href="order-tracking.php">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support &amp; Policies</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.php">Contact Us</a></li>
+          <li><a href="faq.php">FAQ</a></li>
+          <li><a href="shipping-policy.php">Shipping Policy</a></li>
+          <li><a href="returns-policy.php">Returns Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account &amp; Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.php">Privacy Policy</a></li>
+          <li><a href="terms.php">Terms &amp; Conditions</a></li>
+          <li><a href="orders.php">Order History</a></li>
+          <li><a href="profile.php">Customer Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>&copy; 2026 EthioCart. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Shared Vanilla JS behavior -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
