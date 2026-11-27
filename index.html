@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Responsive viewport and character set for mobile, tablet, and desktop -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Server-rendered CSRF token passed to JavaScript API requests -->
+  <meta name="csrf-token" content="REPLACE_WITH_SERVER_CSRF_TOKEN">
+  <title>EthioCart — Online Shopping in ETB</title>
+
+  <!-- Stylesheet and icon/chart libraries -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Helper bar to toggle between Storefront and Admin Dashboard previews -->
+  <div class="mode-switcher">
+    <span><strong>EthioCart UI</strong> — Modular HTML5, CSS3 & Vanilla JS</span>
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" data-view-tab="storefront">Customer Storefront</button>
+      <button type="button" class="mode-tab" data-view-tab="admin">Admin Dashboard</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CUSTOMER STOREFRONT VIEW
+       ======================================================================= -->
+  <div id="view-storefront" class="view-panel">
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar" role="region" aria-label="Store announcements">
+      <div class="container announcement-inner">
+        <span>Free delivery in Addis Ababa on orders above 5,000 ETB • Instant ETB checkout via Chapa</span>
+        <a href="order-tracking.php">Track Order</a>
+      </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="site-header">
+      <div class="container header-main">
+        <button type="button" class="mobile-menu-toggle" aria-label="Toggle categories" aria-expanded="false" data-menu-toggle>
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.php" class="brand-logo" aria-label="EthioCart Home">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span>Ethio<strong>Cart</strong></span>
+        </a>
+
+        <form class="search-bar" action="search.php" method="get" role="search">
+          <label for="global-search" class="sr-only">Search products</label>
+          <input id="global-search" type="search" name="q" placeholder="Search laptops, phones, shoes, fashion..." autocomplete="off">
+          <button type="submit" class="btn btn-primary" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <nav class="header-actions" aria-label="Customer shortcuts">
+          <a href="wishlist.php" class="icon-link" title="Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span>Wishlist</span>
+          </a>
+          <a href="profile.php" class="icon-link" title="Account">
+            <i class="fa-regular fa-user"></i>
+            <span>Account</span>
+          </a>
+          <a href="cart.php" class="icon-link cart-link" title="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Cart</span>
+            <span class="badge" data-cart-count>0</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Category Navigation Bar -->
+      <nav class="category-nav" aria-label="Product categories" data-nav-drawer>
+        <div class="container category-list">
+          <a href="shop.php">All Products</a>
+          <a href="category.php?slug=electronics">Electronics</a>
+          <a href="category.php?slug=computers">Computers</a>
+          <a href="category.php?slug=smartphones">Smartphones</a>
+          <a href="category.php?slug=fashion">Fashion</a>
+          <a href="category.php?slug=shoes">Shoes</a>
+          <a href="category.php?slug=home-and-living">Home & Living</a>
+          <a href="category.php?slug=accessories">Accessories</a>
+          <a href="category.php?slug=beauty-and-personal-care">Beauty</a>
+          <a href="category.php?slug=sports-and-fitness">Sports & Fitness</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Banner -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-tag">Chapa Verified Checkout • ETB</span>
+            <h1>Modern Essentials Delivered Across Ethiopia</h1>
+            <p>Shop computers, smartphones, footwear, and home gear with transparent ETB pricing, stock checks, and real-time order tracking.</p>
+            <div class="hero-cta">
+              <a href="shop.php" class="btn btn-primary">Shop Now</a>
+              <a href="shop.php?filter=offers" class="btn btn-navy">Special Offers</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/images/hero-showcase.jpg" alt="Featured electronics, headphones, and lifestyle products">
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Categories -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Featured Categories</h2>
+            <a href="shop.php" class="view-all">Browse all <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="category-cards">
+            <a href="category.php?slug=computers" class="category-tile"><i class="fa-solid fa-laptop"></i><span>Computers</span></a>
+            <a href="category.php?slug=smartphones" class="category-tile"><i class="fa-solid fa-mobile-screen-button"></i><span>Smartphones</span></a>
+            <a href="category.php?slug=electronics" class="category-tile"><i class="fa-solid fa-bolt"></i><span>Electronics</span></a>
+            <a href="category.php?slug=fashion" class="category-tile"><i class="fa-solid fa-shirt"></i><span>Fashion</span></a>
+            <a href="category.php?slug=shoes" class="category-tile"><i class="fa-solid fa-shoe-prints"></i><span>Shoes</span></a>
+            <a href="category.php?slug=home-and-living" class="category-tile"><i class="fa-solid fa-couch"></i><span>Home & Living</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filterable & Sortable Product Grid -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Popular & Featured Products</h2>
+            <a href="shop.php" class="view-all">Full shop <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <div class="filter-toolbar" aria-label="Filter and sort products">
+            <div class="filter-controls">
+              <select id="filter-category" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Computers">Computers</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Smartphones">Smartphones</option>
+                <option value="Fashion">Fashion</option>
+              </select>
+
+              <select id="filter-availability" aria-label="Filter by stock status">
+                <option value="all">All Stock Statuses</option>
+                <option value="in_stock">In Stock</option>
+                <option value="low_stock">Low Stock</option>
+              </select>
+
+              <input id="filter-max-price" type="number" min="0" step="100" placeholder="Max Price (ETB)" aria-label="Maximum price in ETB">
+            </div>
+
+            <div class="filter-controls">
+              <select id="sort-products" aria-label="Sort products">
+                <option value="popularity">Sort: Popularity</option>
+                <option value="rating">Sort: Highest Rating</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Populated dynamically by main.js or PHP/MySQL -->
+          <div class="grid-products" data-product-grid></div>
+        </div>
+      </section>
+
+      <!-- Promotional Banner -->
+      <section class="promo-banner">
+        <div class="container promo-inner">
+          <div>
+            <h3>Save Up to 10% with Code WELCOME10</h3>
+            <p>Valid on orders from 3,000.00 ETB • Verified discounts at checkout.</p>
+          </div>
+          <a href="checkout.php" class="btn btn-primary">Proceed to Checkout</a>
+        </div>
+      </section>
+
+      <!-- Customer Reviews & Newsletter -->
+      <section class="section">
+        <div class="container two-col-split">
+          <div class="reviews-panel">
+            <h2>Customer Reviews</h2>
+            <blockquote class="review-card">
+              <p>"Smooth Chapa payment in ETB and reliable delivery. Product quality matched the specifications listed."</p>
+              <footer>— Dawit Bekele • Verified Purchase • 5.0 ★</footer>
+            </blockquote>
+          </div>
+
+          <div class="newsletter-panel">
+            <h2>Newsletter Subscription</h2>
+            <p>Get updates on restocks, new arrivals, and promo codes.</p>
+            <form class="newsletter-form" data-newsletter-form>
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required>
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>EthioCart</h3>
+          <p>Online shopping across Ethiopia with ETB currency and Chapa payments.</p>
+          <p>Support: support@ethioshop.et • +251 11 550 0000</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.php">All Products</a></li>
+            <li><a href="cart.php">Shopping Cart</a></li>
+            <li><a href="wishlist.php">Wishlist</a></li>
+            <li><a href="order-tracking.php">Track Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support & Policies</h4>
+          <ul>
+            <li><a href="about.php">About Us</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
+            <li><a href="faq.php">FAQ</a></li>
+            <li><a href="shipping-policy.php">Shipping Policy</a></li>
+            <li><a href="returns-policy.php">Returns Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account & Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.php">Privacy Policy</a></li>
+            <li><a href="terms.php">Terms & Conditions</a></li>
+            <li><a href="orders.php">Order History</a></li>
+            <li><a href="profile.php">Customer Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small>© 2026 EthioCart. All rights reserved.</small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =======================================================================
+       ADMIN DASHBOARD VIEW
+       ======================================================================= -->
+  <div id="view-admin" class="view-panel" hidden>
+    <div class="admin-shell">
+      <!-- Admin Sidebar -->
+      <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+        <div class="admin-brand">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>EthioCart Admin</span>
+        </div>
+        <nav class="admin-nav">
+          <a href="admin/dashboard.php" class="active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+          <a href="admin/products.php"><i class="fa-solid fa-box"></i> Products</a>
+          <a href="admin/categories.php"><i class="fa-solid fa-layer-group"></i> Categories</a>
+          <a href="admin/orders.php"><i class="fa-solid fa-receipt"></i> Orders</a>
+          <a href="admin/customers.php"><i class="fa-solid fa-users"></i> Customers</a>
+          <a href="admin/payments.php"><i class="fa-solid fa-credit-card"></i> Payments</a>
+          <a href="admin/inventory.php"><i class="fa-solid fa-warehouse"></i> Inventory</a>
+          <a href="admin/reviews.php"><i class="fa-regular fa-star"></i> Reviews</a>
+          <a href="admin/coupons.php"><i class="fa-solid fa-ticket"></i> Coupons</a>
+          <a href="admin/reports.php"><i class="fa-solid fa-chart-line"></i> Reports</a>
+          <a href="admin/settings.php"><i class="fa-solid fa-gear"></i> Store Settings</a>
+          <a href="admin/profile.php"><i class="fa-solid fa-user-gear"></i> Admin Profile</a>
+          <a href="auth/logout.php"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+      </aside>
+
+      <!-- Admin Main Content -->
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <h1>Admin Dashboard Overview</h1>
+          <span class="admin-user-pill">Role: Admin • Currency: ETB</span>
+        </header>
+
+        <!-- KPI Summary Cards -->
+        <section class="kpi-grid" aria-label="Store KPI summary">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Revenue</span>
+            <strong class="kpi-value">482,650.00 ETB</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Total Orders</span>
+            <strong class="kpi-value">128</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Total Customers</span>
+            <strong class="kpi-value">84</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Total Products</span>
+            <strong class="kpi-value">36</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Pending Orders</span>
+            <strong class="kpi-value">7</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Completed Orders</span>
+            <strong class="kpi-value">109</strong>
+          </article>
+          <article class="kpi-card alert">
+            <span class="kpi-label">Low-Stock Products</span>
+            <strong class="kpi-value">4</strong>
+          </article>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid">
+          <div class="panel-card">
+            <h2>Monthly Sales (ETB)</h2>
+            <canvas id="salesChart" height="150"></canvas>
+          </div>
+          <div class="panel-card">
+            <h2>Top Products by Units Sold</h2>
+            <canvas id="productChart" height="150"></canvas>
+          </div>
+        </section>
+
+        <!-- Recent Orders & Signups -->
+        <section class="tables-grid">
+          <div class="panel-card">
+            <h2>Recent Orders</h2>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>ORD-20261127-A1B</td>
+                    <td>Dawit Bekele</td>
+                    <td>73,150.00 ETB</td>
+                    <td><span class="status-pill status-paid">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td>ORD-20261127-C4D</td>
+                    <td>Selamawit Tadesse</td>
+                    <td>8,200.00 ETB</td>
+                    <td><span class="status-pill status-pending">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2>Recent Customers</h2>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>City</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Dawit Bekele</td>
+                    <td>dawit@example.et</td>
+                    <td>Addis Ababa</td>
+                  </tr>
+                  <tr>
+                    <td>Selamawit Tadesse</td>
+                    <td>selam@example.et</td>
+                    <td>Hawassa</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Vanilla JS module -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
